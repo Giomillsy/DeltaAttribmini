@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="../proto/dataprovider.proto" GrpcServices="Server" />
+    <Protobuf Include="../proto/dataprovider.proto" GrpcServices="Server" />
   </ItemGroup>
 
 </Project>
