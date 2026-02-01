@@ -1,0 +1,90 @@
+# =========================
+# .NET / Visual Studio
+# =========================
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# =========================
+# OS / Editor noise
+# =========================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# =========================
+# Build / publish outputs
+# =========================
+artifacts/
+publish/
+TestResults/
+
+# =========================
+# NuGet
+# =========================
+packages/
+*.nupkg
+.nuget/
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+
+# =========================
+# Docker
+# =========================
+**/docker-compose.override.yml
+*.pid
+
+# =========================
+# Environment / secrets
+# =========================
+.env
+.env.*
+secrets.json
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json
+
+# =========================
+# Coverage / profiling
+# =========================
+coverage/
+*.coverage
+*.coveragexml
+
+# =========================
+# Temporary files
+# =========================
+tmp/
+temp/
+
+# =========================
+# Generated gRPC code (optional)
+# Uncomment if you commit generated code
+# =========================
+# **/*.cs
+
+# =========================
+# Benchmarks (if added later)
+# =========================
+BenchmarkDotNet.Artifacts/
+
+# =========================
+# Linux / misc
+# =========================
+.nfs*
+

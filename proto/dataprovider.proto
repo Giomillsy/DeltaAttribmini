@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package deltaattrib.dataprovider;
+
+import "google/protobuf/timestamp.proto";
+
+// Returns a stream of dates
+service GetPortfolioData {
+  rpc GetAssetRows(AssetRowsQuery) returns (stream Row);
+}
+
+// Defines the data the service receives
+message AssetRowsQuery {
+  google.protobuf.Timestamp startDate = 1;
+  google.protobuf.Timestamp endDate = 2;
+
+  string portId = 3;
+}
+
+// Defines the data the service sends
+message Row {
+  google.protobuf.Timestamp dateStamp = 1;
+  double portWeight = 2;
+  double benchWeight = 3;
+  double assetRet = 4;
+  string sectorID = 5;
+  string assetID = 6;
+}
