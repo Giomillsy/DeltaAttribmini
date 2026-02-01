@@ -171,37 +171,15 @@ gRPC targets (must hit)
 Docker targets (must hit)
 - Run DataProvider and AttributionEngine in containers via docker compose.
 
-5-Hour Build Plan (do in this order)
-Phase 1 — 60 minutes: DataProvider (slow dependency)
-- Implement GetAttributionInputs:
-  - deterministic universe: ~12 assets across 4 sectors
-  - generate daily returns for N days (e.g. 20 trading days)
-  - generate portfolio weights and benchmark weights per day
-    - ensure weights sum to 1 for each ownerType per day
-    - portfolio differs slightly from benchmark (active bets)
-  - await Task.Delay(800ms, ct) to mimic slow warehouse query
-- Validate DataProvider returns plausible data
+Phase 0 (4 hours) - Complete
+Phase 1 (3 hours) - Complete
 
 Phase 2 — 110 minutes: AttributionEngine (async + LINQ core)
-- Implement GetAttribution(query):
-  1) await DataProvider.GetAttributionInputsAsync(..., ct)
-  2) Build lookups:
-     - sectorByAssetId
-     - holdingsBy (ownerType, date)
-     - returnsBy (date, assetId)
-  3) Build per-asset daily rows by joining holdings and returns:
-     - (date, ownerType, assetId, sector, weight, assetReturn)
-  4) Compute per-sector stats per day (for portfolio and benchmark separately):
-     - WP(s,t), WB(s,t)
-     - numerators for RP(s,t), RB(s,t)
-     - sector returns with division-by-eps guard
-  5) Compute RB(t) (total benchmark return) per day:
-     - RB(t) = sum_s WB(s,t) * RB(s,t)
-  6) Compute per-sector allocation/selection/(interaction) per day using formulas above
-  7) Sum across days to produce final SectorAttributionRow list
-  8) Total returns:
-     - RP(t) and RB(t) daily; sum to totals
-  9) Sort sectors by abs(activeContribution) and take topN
+- Implement **AttributionEngineService** (server) that receives a `PortfolioId` request from ClientReplay.
+- Inside that service, **call DataProvider** for that `PortfolioId` and read the streamed `Row`s asynchronously.
+- **Collect rows into a `List<Row>`** (so LINQ can be used cleanly).
+- Use **LINQ** to produce one basic aggregation (e.g., group by sector and compute totals).
+- Return/stream the result back to the caller (initially just print/log to confirm end-to-end, then wire to ClientReplay gRPC).
 
 Phase 3 — 30 minutes: ClientReplay
 - Call AttributionEngine.GetAttribution
