@@ -172,14 +172,6 @@ Docker targets (must hit)
 - Run DataProvider and AttributionEngine in containers via docker compose.
 
 5-Hour Build Plan (do in this order)
-Phase 0 — 20 minutes: bootstrap
-- dotnet new sln
-- dotnet new grpc -n DataProvider
-- dotnet new grpc -n AttributionEngine
-- dotnet new console -n ClientReplay
-- Add proto files and codegen stubs
-- Confirm services run
-
 Phase 1 — 60 minutes: DataProvider (slow dependency)
 - Implement GetAttributionInputs:
   - deterministic universe: ~12 assets across 4 sectors
