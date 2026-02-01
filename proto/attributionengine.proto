@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package deltaattrib.attributionengine;
+
+import "google/protobuf/timestamp.proto";
+
+// Returns a stream of dates
+service GetAttributionData {
+  rpc GetAttributionRows(AttributionRowsQuery) returns (stream Row);
+}
+
+// Defines the data the service receives
+message AttributionRowsQuery {
+  google.protobuf.Timestamp startDate = 1;
+  google.protobuf.Timestamp endDate = 2;
+
+  string portId = 3;
+}
+
+// Defines the data the service sends
+message Row {
+  google.protobuf.Timestamp dateStamp = 1;
+
+  double sectorPortReturn = 2;
+  double sectorBenchReturn = 3;
+  double sectorActiveReturn = 4;
+
+  string sectorID = 5;
+}

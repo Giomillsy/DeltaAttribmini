@@ -15,7 +15,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Inlcude="../proto/dataprovider.proto" GrpcServices="Client" />
+    <Protobuf Include="../proto/dataprovider.proto" GrpcServices="Client" />
+    <Protobuf Include="../proto/attributionengine.proto" GrpcServices="Server" />
   </ItemGroup>
 
 </Project>
